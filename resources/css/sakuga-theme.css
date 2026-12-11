@@ -1,0 +1,291 @@
+@layer base {
+    :root {
+        /* Authentic finktheartist/sakuga-vfx Ink & Paper Palette (WCAG AA checked) */
+        --sk-page: #FFFFFF;
+        --sk-card: #FFFFFF;
+        --sk-ink: #1D1A4A;        /* 16.17:1 on #FFFFFF */
+        --sk-dim: #5B5588;        /* 6.77:1 on #FFFFFF (AA compliant muted ink) */
+        --sk-line: #DCDAF0;       /* Crisp 1.5px gallery card border */
+        --sk-chip: #F4F3FC;       /* Lavender paper chip surface */
+        --sk-soft: #B8B3FF;       /* Cel-shadow offset fill */
+        --sk-pri: #8F8DF7;        /* Sakuga primary lavender */
+        --sk-pri-ink: #1D1A4A;    /* 5.64:1 on #8F8DF7 */
+        --sk-acc: #FF5FA8;        /* Sakuga signature pink accent (canvas/fills) */
+        --sk-acc-aa: #D6287C;     /* 4.72:1 on #FFFFFF for accessible focus rings & text */
+        --sk-track: #C9CBE0;
+        --sk-fill: var(--sk-acc);
+        --sk-tick: var(--sk-ink);
+        --sk-on-pri: #FFFFFF;
+        --sk-btn-line: var(--sk-ink);
+        --sk-alt-line: var(--sk-ink);
+        --sk-r: 15px;
+        --sk-bw: 3.2px;
+        --sk-sh: 6px 7px 0 var(--sk-soft);
+        --sk-btn-sh: var(--sk-sh);
+        --sk-alt-sh: var(--sk-sh);
+
+        --sk-progress-width: 100%;
+        --sk-input-width: 100%;
+        --sk-slider-width: 100%;
+
+        --card-rx: 0deg;
+        --card-ry: 0deg;
+    }
+
+    html,
+    body {
+        overflow-x: clip;
+        background-color: var(--sk-page);
+        color: var(--sk-ink);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* R-39 Interaction affordances */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled) {
+        cursor: pointer;
+    }
+
+    :disabled,
+    [aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+    /* R-32 Visible high-contrast focus indicator (4.72:1 against #FFFFFF) */
+    :focus-visible {
+        outline: 2.5px solid var(--sk-acc-aa);
+        outline-offset: 3px;
+    }
+}
+
+@layer components {
+    /* Sakuga VFX Gallery Display Typography */
+    .sk-title {
+        font-style: italic;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        color: var(--sk-ink);
+        line-height: 1.12;
+    }
+
+    /* Sakuga VFX Gallery Card Grammar */
+    .sk-card {
+        background-color: var(--sk-card);
+        border: 1.5px solid var(--sk-line);
+        border-radius: 18px;
+        overflow: visible !important;
+        transition: border-color 180ms ease;
+    }
+
+    .sk-card:hover,
+    .sk-card:focus-within {
+        border-color: rgba(29, 26, 74, 0.45);
+    }
+
+    .sk-card-acts {
+        border-top: 1.5px solid var(--sk-line);
+        padding: 12px 20px;
+        background-color: var(--sk-card);
+        border-bottom-left-radius: 16px;
+        border-bottom-right-radius: 16px;
+    }
+
+    /* Gallery Pill Links & Buttons (min 44px touch target per R-03) */
+    .sk-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1.5px solid var(--sk-line);
+        border-radius: 999px;
+        background-color: var(--sk-card);
+        color: var(--sk-ink);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .sk-pill:hover {
+        border-color: var(--sk-ink);
+        background-color: var(--sk-chip);
+    }
+
+    .sk-pill--primary {
+        border-color: var(--sk-ink);
+        background-color: var(--sk-pri);
+        color: var(--sk-ink);
+        box-shadow: 4px 5px 0 var(--sk-soft);
+    }
+
+    .sk-pill--primary:hover {
+        background-color: #9E9CF9;
+    }
+
+    /* Structural Chips & Status Tags (8px radius distinct from 999px pills per R-11) */
+    .sk-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--sk-line);
+        background-color: var(--sk-chip);
+        color: var(--sk-ink);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    /* 3D Depth Wrapper for Selected Interactive Panels (clean at rest) */
+    .card-3d-scene {
+        perspective: 1200px;
+        perspective-origin: 50% 45%;
+        overflow: visible !important;
+    }
+
+    .card-3d {
+        position: relative;
+        transform-style: preserve-3d;
+        overflow: visible !important;
+        background-color: var(--sk-card);
+        border: 1.5px solid var(--sk-line);
+        border-radius: 18px;
+        transform: translateZ(0) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
+        transition:
+            transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 200ms ease,
+            box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .card-3d:hover,
+        .card-3d:focus-within {
+            border-color: var(--sk-ink);
+            box-shadow: 6px 7px 0 var(--sk-soft);
+        }
+    }
+
+    .card-3d-layer {
+        transform: translateZ(12px);
+        transform-style: preserve-3d;
+    }
+
+    /* Sakuga VFX Clearances so bursts, clouds & tooltips never clip */
+    .sakuga-tooltip-clearance {
+        padding-top: 56px;
+        overflow: visible !important;
+    }
+
+    .sakuga-progress-clearance {
+        padding-top: 10px;
+        padding-bottom: 18px;
+        overflow: visible !important;
+    }
+
+    .sakuga-tabs-clearance {
+        padding-top: 14px;
+        overflow: visible !important;
+    }
+
+    sakuga-toast {
+        width: auto;
+        min-width: 236px;
+        max-width: min(90vw, 380px);
+    }
+
+    sakuga-toast::part(toast) {
+        left: auto;
+        right: 0;
+        width: auto;
+        min-width: 236px;
+        max-width: 380px;
+        white-space: normal;
+    }
+}
+
+@layer utilities {
+    .sakuga-safe-parent {
+        overflow: visible !important;
+    }
+
+    html,
+    body,
+    body.sakuga-safe-parent,
+    main,
+    main.sakuga-safe-parent {
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+    }
+
+    /* Reduced Motion (OS prefers-reduced-motion + In-App Mode Minimal Gerak) */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+
+        .card-3d-scene {
+            perspective: none !important;
+        }
+
+        .card-3d,
+        .card-3d:hover,
+        .card-3d:focus-within,
+        .card-3d-layer,
+        [data-3d-tilt] {
+            transform: none !important;
+            transform-style: flat !important;
+            transition: none !important;
+        }
+    }
+
+    html.minimal-motion *,
+    html.minimal-motion *::before,
+    html.minimal-motion *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    html.minimal-motion canvas.sakuga-fx {
+        display: none !important;
+    }
+
+    html.minimal-motion .card-3d-scene {
+        perspective: none !important;
+    }
+
+    html.minimal-motion .card-3d,
+    html.minimal-motion .card-3d:hover,
+    html.minimal-motion .card-3d:focus-within,
+    html.minimal-motion .card-3d-layer,
+    html.minimal-motion [data-3d-tilt] {
+        transform: none !important;
+        transform-style: flat !important;
+        transition: none !important;
+    }
+
+    /* Blind Validation Mode (Calm Quiet Mode: Zero 3D, Zero Sakuga Canvas, Zero Motion) */
+    body.blind-mode {
+        background-color: #FFFFFF;
+        color: #1D1A4A;
+    }
+
+    body.blind-mode *,
+    body.blind-mode *::before,
+    body.blind-mode *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

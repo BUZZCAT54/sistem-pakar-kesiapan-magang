@@ -1,0 +1,97 @@
+@import './sakuga-theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    sakuga-button,
+    sakuga-checkbox,
+    sakuga-radio,
+    sakuga-tabs,
+    sakuga-toggle {
+        touch-action: manipulation;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='range']),
+    select,
+    textarea {
+        border-width: 1.5px;
+        border-color: #dcdaf0;
+        border-radius: 12px;
+        background-color: #ffffff;
+        color: #1d1a4a;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='range']):not([type='file']),
+    select {
+        min-height: 44px;
+    }
+
+    input[type='file'] {
+        min-height: 44px;
+        padding: 0.45rem 0.75rem;
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+        accent-color: #5a4fd8;
+        border-color: #5b5588;
+        color: #5a4fd8;
+    }
+
+    input:not([type='hidden']):focus,
+    select:focus,
+    textarea:focus {
+        border-color: #1d1a4a;
+        box-shadow: 0 0 0 3px rgba(143, 141, 247, 0.35);
+        outline: none;
+    }
+
+    :where(a, button, summary, [tabindex]):focus-visible {
+        outline: 2.5px solid #d6287c;
+        outline-offset: 2px;
+    }
+
+    tbody tr {
+        transition: background-color 0.14s ease;
+    }
+
+    tbody tr:hover {
+        background-color: #faf9ff;
+    }
+}
+
+.sk-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 12px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 2px solid #1d1a4a;
+    background: #1d1a4a;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sk-skip-link:focus {
+    left: 16px;
+}
+
+.sk-pill,
+.sk-chip {
+    white-space: nowrap;
+}

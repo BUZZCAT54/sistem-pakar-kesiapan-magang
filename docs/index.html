@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mockup &amp; Showcase Interaktif - Sistem Pakar Kesiapan Magang</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='34' height='34' x='1' y='1' rx='9' fill='%238F8DF7' stroke='%231D1A4A' stroke-width='2'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='sans-serif' font-weight='900' font-style='italic' font-size='15' fill='%231D1A4A'%3ESK%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sk-bg: #ffffff;
+            --sk-ink: #1d1a4a;
+            --sk-muted: #5b5588;
+            --sk-border: #dcdaf0;
+            --sk-chip: #f4f3fc;
+            --sk-pri: #8f8df7;
+            --sk-pri-soft: #b8b3ff;
+            --sk-indigo: #5a4fd8;
+            --sk-acc: #ff5fa8;
+            --sk-pink-aa: #b81d68;
+            --sk-pink-ring: #d6287c;
+            --sk-pink-bg: #fff5fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--sk-bg);
+            color: var(--sk-ink);
+            font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a, button, input, select {
+            touch-action: manipulation;
+        }
+
+        :where(a, button, select, input, summary, [tabindex]):focus-visible {
+            outline: 2.5px solid var(--sk-pink-ring);
+            outline-offset: 2px;
+        }
+
+        .sk-skip {
+            position: absolute;
+            left: -9999px;
+            top: 12px;
+            z-index: 90;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 999px;
+            background: var(--sk-ink);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .sk-skip:focus {
+            left: 16px;
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sakuga oblique italic title matching app */
+        .sk-title {
+            margin: 0;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            color: var(--sk-ink);
+        }
+
+        .sk-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 999px;
+            border: 1.5px solid var(--sk-border);
+            background: var(--sk-bg);
+            color: var(--sk-ink);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.14s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .sk-pill:hover {
+            border-color: var(--sk-ink);
+            background: var(--sk-chip);
+            transform: translateY(-1px);
+        }
+
+        .sk-pill--primary {
+            border: 2px solid var(--sk-ink);
+            background: var(--sk-pri);
+            color: var(--sk-ink);
+            box-shadow: 4px 4px 0 var(--sk-pri-soft);
+        }
+
+        .sk-pill--primary:hover {
+            background: #9f9df9;
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0 var(--sk-ink);
+        }
+
+        .sk-pill.is-active {
+            border: 2px solid var(--sk-ink);
+            background: var(--sk-chip);
+        }
+
+        .sk-chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 2px 11px;
+            border-radius: 999px;
+            border: 1.5px solid var(--sk-border);
+            background: var(--sk-chip);
+            color: var(--sk-ink);
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .sk-chip--pink {
+            border-color: var(--sk-pink-ring);
+            background: var(--sk-pink-bg);
+            color: var(--sk-pink-aa);
+        }
+
+        .sk-card {
+            background: var(--sk-bg);
+            border: 1.5px solid var(--sk-border);
+            border-radius: 22px;
+        }
+
+        .sk-cel-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 24px;
+            border-radius: 16px;
+            border: 2.5px solid var(--sk-ink);
+            background: #ffffff;
+            color: var(--sk-ink);
+            font-size: 0.95rem;
+            font-weight: 900;
+            font-style: italic;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 var(--sk-pri);
+            transition: transform 0.14s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.14s ease;
+        }
+
+        .sk-cel-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 6px 6px 0 var(--sk-ink);
+        }
+
+        .topbar {
+            border-bottom: 1.5px solid var(--sk-border);
+            background: rgba(255, 255, 255, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            backdrop-filter: blur(8px);
+        }
+
+        .topbar-inner {
+            min-height: 68px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--sk-ink);
+            min-height: 44px;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: 2px solid var(--sk-ink);
+            background: var(--sk-pri);
+            font-weight: 900;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+
+        .hero {
+            padding: 48px 0 36px;
+            border-bottom: 1.5px solid var(--sk-border);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .browser-frame {
+            border: 2px solid var(--sk-ink);
+            border-radius: 22px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 8px 8px 0 var(--sk-chip), 8px 8px 0 1.5px var(--sk-border);
+        }
+
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 16px;
+            border-bottom: 1.5px solid var(--sk-border);
+            background: var(--sk-chip);
+        }
+
+        .browser-dots {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .browser-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 999px;
+            border: 1.5px solid var(--sk-ink);
+            background: #ffffff;
+        }
+
+        .browser-dot--pink {
+            background: var(--sk-acc);
+        }
+
+        .browser-dot--lavender {
+            background: var(--sk-pri);
+        }
+
+        .browser-url {
+            flex: 1;
+            min-width: 0;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1.5px solid var(--sk-border);
+            background: #ffffff;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.75rem;
+            color: var(--sk-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .browser-body img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        section {
+            padding: 44px 0;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .ind-row {
+            padding: 14px 16px;
+            border: 1.5px solid var(--sk-border);
+            border-radius: 16px;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .ind-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            grid-column: 1 / -1;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            min-width: 150px;
+            accent-color: var(--sk-indigo);
+            min-height: 36px;
+            cursor: pointer;
+        }
+
+        select {
+            min-height: 44px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--sk-border);
+            background: #ffffff;
+            color: var(--sk-ink);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .prog-track {
+            position: relative;
+            height: 22px;
+            border-radius: 999px;
+            border: 2.5px solid var(--sk-ink);
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        .prog-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--sk-pri) 0%, var(--sk-acc) 100%);
+            transition: width 0.25s cubic-bezier(0.22, 1.35, 0.36, 1);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .shot-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.16s ease, border-color 0.16s ease;
+        }
+
+        .shot-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--sk-ink);
+        }
+
+        .shot-trigger {
+            border: 0;
+            padding: 0;
+            background: var(--sk-chip);
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border-bottom: 1.5px solid var(--sk-border);
+        }
+
+        .shot-trigger img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(29, 26, 74, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.is-open {
+            display: flex;
+        }
+
+        .lightbox-dialog {
+            max-width: 1040px;
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid var(--sk-ink);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(29, 26, 74, 0.28);
+        }
+
+        .lightbox-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 18px;
+            border-bottom: 1.5px solid var(--sk-border);
+            background: var(--sk-chip);
+        }
+
+        .lightbox-img {
+            display: block;
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            background: #f9f8fe;
+        }
+
+        .muted {
+            color: var(--sk-muted);
+        }
+
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            padding: 24px;
+            background: #ffffff;
+        }
+
+        .wireframe-box {
+            border: 1.5px solid var(--sk-border);
+            border-radius: 16px;
+            padding: 16px;
+            background: #faf9ff;
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid,
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .gallery-grid,
+            .wireframe-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        html.minimal-motion *,
+        html.minimal-motion *::before,
+        html.minimal-motion *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="sk-skip">Lewati ke konten utama</a>
+
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a href="#top" class="brand">
+                <span class="brand-mark">SK</span>
+                <span class="sk-title" style="font-size: 1.05rem;">Sistem Pakar Magang</span>
+            </a>
+
+            <nav aria-label="Navigasi Mockup" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <a href="#role-mockup" class="sk-pill">Mockup 4 Peran</a>
+                <a href="#simulator" class="sk-pill">Simulator R1-R7</a>
+                <a href="#gallery" class="sk-pill">Galeri Layar</a>
+                <button type="button" id="motion-toggle" class="sk-pill" aria-pressed="false">
+                    <span id="motion-dot" style="width:10px;height:10px;border-radius:999px;background:#DCDAF0;display:inline-block;" aria-hidden="true"></span>
+                    <span>Minimal Gerak</span>
+                </button>
+                <a href="https://github.com/BUZZCAT54/sistem-pakar-kesiapan-magang" target="_blank" rel="noopener" class="sk-pill sk-pill--primary">
+                    Repositori GitHub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section id="top" class="hero">
+            <div class="wrap hero-grid">
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <span class="sk-chip">Laravel 12 + MariaDB</span>
+                        <span class="sk-chip">Forward Chaining MECE v1.0</span>
+                        <span class="sk-chip sk-chip--pink">Quiet Mode Blind Validation</span>
+                    </div>
+
+                    <h1 class="sk-title" style="font-size: clamp(1.9rem, 3.6vw, 2.75rem);">
+                        Mockup Interaktif Sistem Pakar Kesiapan Kompetensi Magang
+                    </h1>
+
+                    <p class="muted" style="margin: 0; font-size: 1rem;">
+                        Prototipe dan dokumentasi visual untuk aplikasi evaluasi kesiapan magang mahasiswa Prodi Sistem Informasi (FST UIN Imam Bonjol Padang) dengan standar non-kompensatori (<code style="background: var(--sk-chip); padding: 2px 6px; border-radius: 6px; color: var(--sk-ink); font-weight: 700;">K1-K5 &gt;= 70</code>) serta sistem antarmuka Sakuga VFX.
+                    </p>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px;">
+                        <a href="#simulator" class="sk-cel-btn">Coba Simulator Aturan R1-R7</a>
+                        <a href="#role-mockup" class="sk-pill">Jelajahi Alur 4 Peran</a>
+                    </div>
+                </div>
+
+                <div class="browser-frame" aria-label="Pratinjau Landing Page">
+                    <div class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true">
+                            <span class="browser-dot browser-dot--pink"></span>
+                            <span class="browser-dot browser-dot--lavender"></span>
+                            <span class="browser-dot"></span>
+                        </span>
+                        <span class="browser-url">http://127.0.0.1:8000/</span>
+                        <span class="sk-chip">1440px</span>
+                    </div>
+                    <div class="browser-body">
+                        <img src="screenshots/01-landing.png" alt="Tampilan utama Sistem Pakar Kesiapan Magang bergaya Sakuga VFX" width="1440" height="900">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="role-mockup" style="border-bottom: 1.5px solid var(--sk-border);">
+            <div class="wrap">
+                <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px;">
+                    <div>
+                        <span class="sk-chip">Mockup Layar &amp; Alur Kerja</span>
+                        <h2 class="sk-title" style="font-size: 1.65rem; margin-top: 8px;">Switcher Antarmuka Tiap Peran</h2>
+                        <p class="muted" style="margin: 4px 0 0; font-size: 0.92rem;">Bandingkan hasil tangkapan layar aplikasi nyata dengan ringkasan kontrol RBAC per peran.</p>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;" role="group" aria-label="Mode tampilan mockup">
+                        <button type="button" id="mode-screenshot" class="sk-pill is-active" aria-pressed="true">Screenshot Aplikasi</button>
+                        <button type="button" id="mode-wireframe" class="sk-pill" aria-pressed="false">Spesifikasi Alur &amp; Data</button>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;" role="tablist" aria-label="Pilih Peran Aplikasi">
+                    <button type="button" role="tab" class="sk-pill is-active" data-role-tab="mahasiswa" aria-selected="true">1. Mahasiswa</button>
+                    <button type="button" role="tab" class="sk-pill" data-role-tab="penilai" aria-selected="false">2. Penilai</button>
+                    <button type="button" role="tab" class="sk-pill" data-role-tab="pakar" aria-selected="false">3. Pakar (Blind Quiet Mode)</button>
+                    <button type="button" role="tab" class="sk-pill" data-role-tab="admin" aria-selected="false">4. Admin Pengetahuan</button>
+                    <button type="button" role="tab" class="sk-pill" data-role-tab="sus" aria-selected="false">5. Kuesioner SUS</button>
+                </div>
+
+                <div class="browser-frame">
+                    <div class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true">
+                            <span class="browser-dot browser-dot--pink"></span>
+                            <span class="browser-dot browser-dot--lavender"></span>
+                            <span class="browser-dot"></span>
+                        </span>
+                        <span class="browser-url" id="role-url">GET /mahasiswa/dashboard</span>
+                        <span class="sk-chip" id="role-badge">Peran: Mahasiswa</span>
+                    </div>
+
+                    <div id="role-view-screenshot" class="browser-body">
+                        <img id="role-img" src="screenshots/03-mahasiswa-portfolio.png" alt="Dashboard portofolio mahasiswa" width="1440" height="900">
+                    </div>
+
+                    <div id="role-view-wireframe" class="wireframe-grid" hidden>
+                        <div class="wireframe-box">
+                            <div style="font-size: 0.78rem; font-weight: 800; color: var(--sk-indigo); text-transform: uppercase;">Tujuan &amp; Hak Akses</div>
+                            <h3 id="wf-title" style="margin: 6px 0 8px; font-size: 1.05rem;"></h3>
+                            <p id="wf-desc" class="muted" style="margin: 0; font-size: 0.9rem;"></p>
+                        </div>
+                        <div class="wireframe-box">
+                            <div style="font-size: 0.78rem; font-weight: 800; color: var(--sk-pink-aa); text-transform: uppercase;">Jaminan &amp; Batas Sistem</div>
+                            <ul id="wf-guards" style="margin: 8px 0 0; padding-left: 18px; font-size: 0.88rem; display: grid; gap: 6px;"></ul>
+                        </div>
+                    </div>
+
+                    <div style="padding: 16px 20px; border-top: 1.5px solid var(--sk-border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #ffffff;">
+                        <p id="role-caption" class="muted" style="margin: 0; font-size: 0.88rem;"></p>
+                        <span class="sk-chip" id="role-theme-note">Tema: Sakuga VFX</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulator" style="border-bottom: 1.5px solid var(--sk-border); background: #fcfbff;">
+            <div class="wrap">
+                <div style="margin-bottom: 22px;">
+                    <span class="sk-chip">Simulator Mesin Inferensi Browser-Side</span>
+                    <h2 class="sk-title" style="font-size: 1.65rem; margin-top: 8px;">Uji Aturan Forward Chaining MECE (`R1-R7`)</h2>
+                    <p class="muted" style="margin: 4px 0 0; font-size: 0.92rem;">Atur status verifikasi serta skor rubrik `K1-K5` (batas kelulusan `>= 70`) untuk melihat keputusan otomatis dan rekomendasi terarah `R7`.</p>
+                </div>
+
+                <div class="sim-grid">
+                    <div class="sk-card" style="padding: 20px; display: grid; gap: 12px;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;">
+                            <strong style="font-size: 0.95rem;">Input Fakta Kompetensi (`K1-K5`)</strong>
+                            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                <button type="button" class="sk-pill" style="min-height:36px;padding:0 12px;font-size:0.78rem;" data-preset="siap">Preset R2 Siap</button>
+                                <button type="button" class="sk-pill" style="min-height:36px;padding:0 12px;font-size:0.78rem;" data-preset="bersyarat">Preset R3 K2=68</button>
+                                <button type="button" class="sk-pill" style="min-height:36px;padding:0 12px;font-size:0.78rem;" data-preset="gate">Preset R1 Gate</button>
+                            </div>
+                        </div>
+
+                        <div id="sim-indicators" style="display: grid; gap: 10px;"></div>
+                    </div>
+
+                    <div class="sk-card" style="padding: 22px; display: grid; gap: 16px;" aria-live="polite">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                            <span style="font-size: 0.78rem; font-weight: 800; color: var(--sk-muted); text-transform: uppercase;">Hasil Inferensi</span>
+                            <span id="sim-rule-badge" class="sk-chip">R3</span>
+                        </div>
+
+                        <div>
+                            <h3 id="sim-category" class="sk-title" style="font-size: 1.75rem;">Siap Bersyarat</h3>
+                            <p id="sim-detail" class="muted" style="margin: 6px 0 0; font-size: 0.9rem;"></p>
+                        </div>
+
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;">
+                                <span>Kelengkapan Terverifikasi</span>
+                                <span id="sim-prog-label">5 / 5 (100%)</span>
+                            </div>
+                            <div class="prog-track">
+                                <div id="sim-prog-fill" class="prog-fill" style="width: 100%;"></div>
+                            </div>
+                        </div>
+
+                        <div style="border-top: 1.5px solid var(--sk-border); padding-top: 14px;">
+                            <div style="font-size: 0.82rem; font-weight: 800; margin-bottom: 8px;">Rekomendasi Terpicu (`R7`)</div>
+                            <ul id="sim-recs" style="margin: 0; padding-left: 18px; font-size: 0.86rem; display: grid; gap: 6px; color: var(--sk-ink);"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="wrap">
+                <div style="margin-bottom: 22px;">
+                    <span class="sk-chip">Tangkapan Layar Aplikasi Real</span>
+                    <h2 class="sk-title" style="font-size: 1.65rem; margin-top: 8px;">Galeri 9 Layar Lintas Peran &amp; Viewport</h2>
+                    <p class="muted" style="margin: 4px 0 0; font-size: 0.92rem;">Klik gambar mana saja untuk memperbesar. Tekan Escape untuk menutup pratinjau.</p>
+                </div>
+
+                <div class="gallery-grid" id="shot-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="border-top: 1.5px solid var(--sk-border); padding: 24px 0; font-size: 0.82rem;" class="muted">
+        <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+            <span>Sistem Pakar Evaluasi Kesiapan Kompetensi Mahasiswa Sebelum Magang (v1.0)</span>
+            <span>Prodi Sistem Informasi, FST UIN Imam Bonjol Padang</span>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="lightbox-dialog">
+            <div class="lightbox-head">
+                <strong id="lb-title" style="font-size: 0.95rem;">Pratinjau Layar</strong>
+                <button type="button" id="lb-close" class="sk-pill" style="min-height: 40px;">Tutup (Esc)</button>
+            </div>
+            <img id="lb-img" class="lightbox-img" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const roleData = {
+                mahasiswa: {
+                    url: 'GET /mahasiswa/dashboard',
+                    badge: 'Peran: Mahasiswa',
+                    theme: 'Tema: Sakuga VFX',
+                    img: 'screenshots/03-mahasiswa-portfolio.png',
+                    alt: 'Dashboard Portofolio Mahasiswa terverifikasi 5 dari 5 indikator',
+                    caption: 'Mahasiswa mengunggah dokumen PDF atau URL GitHub untuk K1-K5, memantau bar progres verifikasi, lalu menjalankan evaluasi Forward Chaining.',
+                    title: 'Portofolio & Evaluasi Mandiri Mahasiswa',
+                    desc: 'Menghimpun 5 bukti kompetensi (K1-K5), menampilkan status gerbang R1 hingga hasil kategori Siap Magang / Siap Bersyarat / Belum Siap Magang, serta daftar latihan R7.',
+                    guards: [
+                        'Registrasi publik /register dikunci otomatis menjadi peran mahasiswa.',
+                        'Berkas bukti disimpan di disk privat storage/app/private/evidences (MIME PDF/PNG/JPG, maks 5 MB).',
+                        'Progress kelengkapan baru mencapai 100% setelah seluruh bukti berstatus terverifikasi.'
+                    ]
+                },
+                penilai: {
+                    url: 'GET /penilai/dashboard',
+                    badge: 'Peran: Penilai',
+                    theme: 'Tema: Sakuga VFX',
+                    img: 'screenshots/05-penilai-queue.png',
+                    alt: 'Antrean verifikasi bukti kompetensi oleh Penilai',
+                    caption: 'Dosen/Penilai memeriksa berkas privat terlampir, memberi skor rubrik 0-100 dengan slider tersinkronisasi, atau mengembalikan bukti untuk revisi.',
+                    title: 'Antrean Verifikasi & Penilaian Rubrik',
+                    desc: 'Memverifikasi kesahihan bukti fisik mahasiswa dan menetapkan skor objektif 0-100 pada masing-masing indikator K1-K5.',
+                    guards: [
+                        'Penilaian di bawah 70 memicu jalur Siap Bersyarat / Belum Siap Magang + R7.',
+                        'Tombol Kembalikan untuk Perbaikan wajib disertai catatan revisi dan mereset status ke belum_tersedia.',
+                        'Setelah bukti diverifikasi, tombol Evaluasi Ulang langsung menyusun CASE-ID dan snapshot immutable.'
+                    ]
+                },
+                pakar: {
+                    url: 'GET /pakar/cases/CASE-001',
+                    badge: 'Peran: Pakar (Quiet Mode)',
+                    theme: 'Tema: Quiet Mode Statis',
+                    img: 'screenshots/06-pakar-blind.png',
+                    alt: 'Layar Blind Validation Pakar dalam Quiet Mode statis bebas identitas',
+                    caption: 'Validasi kasus anonim dalam Quiet Mode (tanpa Sakuga VFX & tanpa kelas .card-3d), menyembunyikan nama, NIM, email, nama file asli, dan URL mentah.',
+                    title: 'Validasi Pakar Buta (Blind Validation)',
+                    desc: 'Pakar menilai kelayakan kasus hanya berdasarkan CASE-ID anonim, jenis artefak, catatan penilai, dan skor K1-K5 sebelum keputusan sistem dibuka.',
+                    guards: [
+                        'Kesimpulan sistem tersembunyi hingga pakar mengunci expert_category terlebih dahulu.',
+                        'Jika penilaian pakar berbeda dari sistem, discrepancy_notes wajib diisi untuk audit penelitian.',
+                        'Layout layouts/blind.blade.php murni CSS tanpa script Sakuga VFX agar bebas bias visual.'
+                    ]
+                },
+                admin: {
+                    url: 'GET /admin/dashboard',
+                    badge: 'Peran: Admin Pengetahuan',
+                    theme: 'Tema: Sakuga VFX',
+                    img: 'screenshots/07-admin-dashboard.png',
+                    alt: 'Dashboard Pengelola Sistem dan Basis Pengetahuan Admin',
+                    caption: 'Mengelola pengguna, bobot indikator, kloning/pembekuan (freeze) versi aturan, simulator aturan, laporan SUS Brooke, serta ekspor CSV blind validation.',
+                    title: 'Administrasi Sistem & Versioning Basis Pengetahuan',
+                    desc: 'Menjaga keterlacakan versi aturan penelitian: versi aktif dapat dikloning, disimulasikan (dry-run), dan dikunci permanen (freeze) agar tidak berubah pascaevaluasi.',
+                    guards: [
+                        'FrozenRuleVersionException menolak mutasi/penghapusan pada aturan yang sudah frozen.',
+                        'Akun yang memiliki riwayat bukti/evaluasi atau admin terakhir dilarang dihapus.',
+                        'Ekspor CSV validation-csv menghapus PII dan menandai kasus borderline (67-69).'
+                    ]
+                },
+                sus: {
+                    url: 'GET /sus',
+                    badge: 'Peran: Mahasiswa & Penilai',
+                    theme: 'Tema: Sakuga VFX',
+                    img: 'screenshots/08-sus-questionnaire.png',
+                    alt: 'Kuesioner System Usability Scale 10 item dengan skala bintang Sakuga',
+                    caption: 'Kuesioner SUS 10 pernyataan (Skala Likert 1-5) dihitung dengan rumus standar John Brooke (ganjil: skor - 1; genap: 5 - skor) x 2.5.',
+                    title: 'Evaluasi Kebergunaan System Usability Scale',
+                    desc: 'Mengukur persepsi kemudahan penggunaan oleh responden Mahasiswa dan Penilai secara konsisten (unique per user_id) untuk pelaporan Admin.',
+                    guards: [
+                        'Setiap pengguna terhitung unik 1 kali lewat indeks unik sus_responses(user_id).',
+                        'Klasifikasi Adjective Rating: >=85 Unggul, >=70 Baik, >=50 Cukup, <50 Perlu Perbaikan.',
+                        'Target tolok ukur kebergunaan industri >= 68.00.'
+                    ]
+                }
+            };
+
+            const galleryItems = [
+                { title: '1. Beranda & Simulasi Progres', tag: 'Publik', img: 'screenshots/01-landing.png' },
+                { title: '2. Layar Masuk Sakuga VFX', tag: 'Auth', img: 'screenshots/02-login.png' },
+                { title: '3. Portofolio Mahasiswa (100%)', tag: 'Mahasiswa', img: 'screenshots/03-mahasiswa-portfolio.png' },
+                { title: '4. Hasil Inferensi & R7', tag: 'Mahasiswa', img: 'screenshots/04-mahasiswa-evaluation.png' },
+                { title: '5. Antrean Verifikasi Penilai', tag: 'Penilai', img: 'screenshots/05-penilai-queue.png' },
+                { title: '6. Blind Validation (Quiet Mode)', tag: 'Pakar', img: 'screenshots/06-pakar-blind.png' },
+                { title: '7. Dashboard Admin & Statistik', tag: 'Admin', img: 'screenshots/07-admin-dashboard.png' },
+                { title: '8. Kuesioner SUS 10-Item', tag: 'SUS', img: 'screenshots/08-sus-questionnaire.png' },
+                { title: '9. Tampilan Mobile 390px', tag: 'Responsif', img: 'screenshots/09-mobile-landing.png' }
+            ];
+
+            const indicators = [
+                { code: 'K1', name: 'Analisis Kebutuhan Sistem', type: 'teknis', recTitle: 'R7_K1: Latihan Penyusunan SRS & Use Case Diagram Terstandar' },
+                { code: 'K2', name: 'Perancangan & Basis Data', type: 'teknis', recTitle: 'R7_K2: Klinik Normalisasi ERD (1NF-3NF) & Kueri Relasional SQL' },
+                { code: 'K3', name: 'Pemrograman Web', type: 'teknis', recTitle: 'R7_K3: Refaktor Modul CRUD Web & Validasi Integrasi Basis Data' },
+                { code: 'K4', name: 'Komunikasi Teknis', type: 'nonteknis', recTitle: 'R7_K4: Penyusunan Slide Presentasi Arsitektur & Panduan Pengguna' },
+                { code: 'K5', name: 'Kerja Sama Tim', type: 'nonteknis', recTitle: 'R7_K5: Penguatan Kolaborasi Git Branching & Log Evaluasi Rekan' }
+            ];
+
+            const state = {
+                K1: { status: 'terverifikasi', score: 88 },
+                K2: { status: 'terverifikasi', score: 68 },
+                K3: { status: 'terverifikasi', score: 94 },
+                K4: { status: 'terverifikasi', score: 82 },
+                K5: { status: 'terverifikasi', score: 85 }
+            };
+
+            let currentRole = 'mahasiswa';
+            let currentMode = 'screenshot';
+
+            function renderRoleView() {
+                const d = roleData[currentRole];
+                document.getElementById('role-url').textContent = d.url;
+                document.getElementById('role-badge').textContent = d.badge;
+                document.getElementById('role-theme-note').textContent = d.theme;
+                document.getElementById('role-caption').textContent = d.caption;
+                document.getElementById('role-img').src = d.img;
+                document.getElementById('role-img').alt = d.alt;
+                document.getElementById('wf-title').textContent = d.title;
+                document.getElementById('wf-desc').textContent = d.desc;
+
+                const ul = document.getElementById('wf-guards');
+                ul.innerHTML = '';
+                d.guards.forEach((g) => {
+                    const li = document.createElement('li');
+                    li.textContent = g;
+                    ul.appendChild(li);
+                });
+
+                const isShot = currentMode === 'screenshot';
+                document.getElementById('role-view-screenshot').hidden = !isShot;
+                document.getElementById('role-view-wireframe').hidden = isShot;
+                document.getElementById('mode-screenshot').classList.toggle('is-active', isShot);
+                document.getElementById('mode-screenshot').setAttribute('aria-pressed', String(isShot));
+                document.getElementById('mode-wireframe').classList.toggle('is-active', !isShot);
+                document.getElementById('mode-wireframe').setAttribute('aria-pressed', String(!isShot));
+
+                document.querySelectorAll('[data-role-tab]').forEach((btn) => {
+                    const active = btn.dataset.roleTab === currentRole;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', String(active));
+                });
+            }
+
+            document.querySelectorAll('[data-role-tab]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    currentRole = btn.dataset.roleTab;
+                    renderRoleView();
+                });
+            });
+            document.getElementById('mode-screenshot').addEventListener('click', () => {
+                currentMode = 'screenshot';
+                renderRoleView();
+            });
+            document.getElementById('mode-wireframe').addEventListener('click', () => {
+                currentMode = 'wireframe';
+                renderRoleView();
+            });
+
+            function evaluateInference() {
+                const verifiedCount = indicators.filter((ind) => state[ind.code].status === 'terverifikasi').length;
+                const pct = Math.round((verifiedCount / 5) * 100);
+                document.getElementById('sim-prog-label').textContent = `${verifiedCount} / 5 (${pct}%)`;
+                document.getElementById('sim-prog-fill').style.width = `${pct}%`;
+
+                const badgeEl = document.getElementById('sim-rule-badge');
+                const catEl = document.getElementById('sim-category');
+                const detailEl = document.getElementById('sim-detail');
+                const recsEl = document.getElementById('sim-recs');
+                recsEl.innerHTML = '';
+
+                if (verifiedCount < 5) {
+                    badgeEl.textContent = 'R1';
+                    badgeEl.className = 'sk-chip sk-chip--pink';
+                    catEl.textContent = 'Belum Dapat Dinilai';
+                    detailEl.textContent = 'Completeness Gate (R1) menahan inferensi skor karena belum seluruh bukti berstatus Terverifikasi. R7 tidak dipicu sebelum seluruh bukti lolos verifikasi.';
+                    const li = document.createElement('li');
+                    li.textContent = 'Tidak ada rekomendasi R7 saat gate kelengkapan aktif. Lengkapi dan verifikasi seluruh K1-K5 terlebih dahulu.';
+                    recsEl.appendChild(li);
+                    return;
+                }
+
+                const failedTeknis = indicators.filter((ind) => ind.type === 'teknis' && state[ind.code].score < 70);
+                const failedNonteknis = indicators.filter((ind) => ind.type === 'nonteknis' && state[ind.code].score < 70);
+                const allFailed = [...failedTeknis, ...failedNonteknis];
+
+                if (failedTeknis.length === 0 && failedNonteknis.length === 0) {
+                    badgeEl.textContent = 'R2';
+                    badgeEl.className = 'sk-chip';
+                    catEl.textContent = 'Siap Magang';
+                    detailEl.textContent = 'Seluruh kompetensi teknis dan nonteknis terverifikasi dengan skor >= 70.';
+                } else if (failedTeknis.length === 1 && failedNonteknis.length === 0) {
+                    badgeEl.textContent = 'R3';
+                    badgeEl.className = 'sk-chip sk-chip--pink';
+                    catEl.textContent = 'Siap Bersyarat';
+                    detailEl.textContent = 'Perbaikan 1 indikator teknis (< 70). Aturan non-kompensatori melarang skor tinggi lain menutupi satu defisit.';
+                } else if (failedTeknis.length === 0 && failedNonteknis.length >= 1) {
+                    badgeEl.textContent = 'R4';
+                    badgeEl.className = 'sk-chip sk-chip--pink';
+                    catEl.textContent = 'Siap Bersyarat';
+                    detailEl.textContent = 'Penguatan nonteknis diperlukan karena minimal 1 indikator nonteknis bernilai < 70.';
+                } else if (failedTeknis.length >= 2 && failedNonteknis.length === 0) {
+                    badgeEl.textContent = 'R5';
+                    badgeEl.className = 'sk-chip sk-chip--pink';
+                    catEl.textContent = 'Belum Siap Magang';
+                    detailEl.textContent = 'Pembekalan teknis intensif diperlukan karena >= 2 indikator teknis bernilai < 70.';
+                } else {
+                    badgeEl.textContent = 'R6';
+                    badgeEl.className = 'sk-chip sk-chip--pink';
+                    catEl.textContent = 'Belum Siap Magang';
+                    detailEl.textContent = 'Pembekalan terpadu diperlukan karena terdapat kegagalan pada domain teknis dan nonteknis secara bersamaan.';
+                }
+
+                if (allFailed.length === 0) {
+                    const li = document.createElement('li');
+                    li.textContent = 'Tidak ada rekomendasi perbaikan yang diperlukan.';
+                    recsEl.appendChild(li);
+                } else {
+                    allFailed.forEach((ind) => {
+                        const li = document.createElement('li');
+                        li.textContent = `${ind.recTitle} (skor saat ini: ${state[ind.code].score})`;
+                        recsEl.appendChild(li);
+                    });
+                }
+            }
+
+            function renderIndicators() {
+                const container = document.getElementById('sim-indicators');
+                container.innerHTML = '';
+
+                indicators.forEach((ind) => {
+                    const row = document.createElement('div');
+                    row.className = 'ind-row';
+
+                    const head = document.createElement('div');
+                    head.innerHTML = `<span class="sk-chip" style="margin-right:6px;">${ind.code} · ${ind.type.toUpperCase()}</span><strong>${ind.name}</strong>`;
+
+                    const scoreText = document.createElement('strong');
+                    scoreText.id = `score-val-${ind.code}`;
+                    scoreText.style.fontFamily = 'ui-monospace, monospace';
+                    scoreText.textContent = state[ind.code].status === 'terverifikasi' ? `Skor: ${state[ind.code].score}` : 'Menunggu';
+
+                    const controls = document.createElement('div');
+                    controls.className = 'ind-controls';
+
+                    const sel = document.createElement('select');
+                    sel.setAttribute('aria-label', `Status bukti ${ind.code}`);
+                    [
+                        ['terverifikasi', 'Terverifikasi'],
+                        ['belum_diverifikasi', 'Belum Diverifikasi'],
+                        ['belum_tersedia', 'Belum Tersedia']
+                    ].forEach(([val, lbl]) => {
+                        const opt = document.createElement('option');
+                        opt.value = val;
+                        opt.textContent = lbl;
+                        opt.selected = state[ind.code].status === val;
+                        sel.appendChild(opt);
+                    });
+
+                    const range = document.createElement('input');
+                    range.type = 'range';
+                    range.min = '0';
+                    range.max = '100';
+                    range.value = String(state[ind.code].score);
+                    range.disabled = state[ind.code].status !== 'terverifikasi';
+                    range.setAttribute('aria-label', `Skor ${ind.code}`);
+
+                    sel.addEventListener('change', () => {
+                        state[ind.code].status = sel.value;
+                        range.disabled = sel.value !== 'terverifikasi';
+                        scoreText.textContent = sel.value === 'terverifikasi' ? `Skor: ${state[ind.code].score}` : 'Menunggu';
+                        evaluateInference();
+                    });
+
+                    range.addEventListener('input', () => {
+                        state[ind.code].score = Number(range.value);
+                        scoreText.textContent = `Skor: ${state[ind.code].score}`;
+                        evaluateInference();
+                    });
+
+                    controls.appendChild(sel);
+                    controls.appendChild(range);
+                    row.appendChild(head);
+                    row.appendChild(scoreText);
+                    row.appendChild(controls);
+                    container.appendChild(row);
+                });
+            }
+
+            document.querySelectorAll('[data-preset]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const p = btn.dataset.preset;
+                    if (p === 'siap') {
+                        Object.assign(state.K1, { status: 'terverifikasi', score: 86 });
+                        Object.assign(state.K2, { status: 'terverifikasi', score: 82 });
+                        Object.assign(state.K3, { status: 'terverifikasi', score: 92 });
+                        Object.assign(state.K4, { status: 'terverifikasi', score: 80 });
+                        Object.assign(state.K5, { status: 'terverifikasi', score: 85 });
+                    } else if (p === 'bersyarat') {
+                        Object.assign(state.K1, { status: 'terverifikasi', score: 88 });
+                        Object.assign(state.K2, { status: 'terverifikasi', score: 68 });
+                        Object.assign(state.K3, { status: 'terverifikasi', score: 94 });
+                        Object.assign(state.K4, { status: 'terverifikasi', score: 82 });
+                        Object.assign(state.K5, { status: 'terverifikasi', score: 85 });
+                    } else {
+                        Object.assign(state.K1, { status: 'terverifikasi', score: 90 });
+                        Object.assign(state.K2, { status: 'terverifikasi', score: 88 });
+                        Object.assign(state.K3, { status: 'belum_diverifikasi', score: 0 });
+                        Object.assign(state.K4, { status: 'terverifikasi', score: 85 });
+                        Object.assign(state.K5, { status: 'belum_tersedia', score: 0 });
+                    }
+                    renderIndicators();
+                    evaluateInference();
+                });
+            });
+
+            // Gallery + accessible lightbox
+            const grid = document.getElementById('shot-grid');
+            const lb = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lb-img');
+            const lbTitle = document.getElementById('lb-title');
+            const lbClose = document.getElementById('lb-close');
+            let lastTrigger = null;
+
+            function closeLightbox() {
+                lb.classList.remove('is-open');
+                if (lastTrigger) lastTrigger.focus();
+            }
+
+            galleryItems.forEach((item) => {
+                const card = document.createElement('article');
+                card.className = 'sk-card shot-card';
+
+                const trigger = document.createElement('button');
+                trigger.type = 'button';
+                trigger.className = 'shot-trigger';
+                trigger.setAttribute('aria-label', `Perbesar gambar: ${item.title}`);
+
+                const img = document.createElement('img');
+                img.src = item.img;
+                img.alt = item.title;
+                img.loading = 'lazy';
+                trigger.appendChild(img);
+
+                trigger.addEventListener('click', () => {
+                    lastTrigger = trigger;
+                    lbTitle.textContent = `${item.title} (${item.tag})`;
+                    lbImg.src = item.img;
+                    lbImg.alt = item.title;
+                    lb.classList.add('is-open');
+                    lbClose.focus();
+                });
+
+                const meta = document.createElement('div');
+                meta.style.cssText = 'padding: 12px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px;';
+                meta.innerHTML = `<strong style="font-size:0.86rem;">${item.title}</strong><span class="sk-chip">${item.tag}</span>`;
+
+                card.appendChild(trigger);
+                card.appendChild(meta);
+                grid.appendChild(card);
+            });
+
+            lbClose.addEventListener('click', closeLightbox);
+            lb.addEventListener('click', (e) => {
+                if (e.target === lb) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLightbox();
+            });
+
+            // Minimal motion toggle
+            const motionBtn = document.getElementById('motion-toggle');
+            const motionDot = document.getElementById('motion-dot');
+            motionBtn.addEventListener('click', () => {
+                const next = !document.documentElement.classList.contains('minimal-motion');
+                document.documentElement.classList.toggle('minimal-motion', next);
+                motionBtn.setAttribute('aria-pressed', String(next));
+                motionDot.style.background = next ? '#FF5FA8' : '#DCDAF0';
+            });
+
+            renderRoleView();
+            renderIndicators();
+            evaluateInference();
+        })();
+    </script>
+</body>
+</html>
